@@ -1,66 +1,433 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Accueil — Ma Boutique{% endblock %}
+{% block title %}Accueil — Bijouterie Lumière{% endblock %}
 
 {% block body %}
 
+<style>
+    body { background-color: #0a0a0a; color: #f0e6d3; }
+
+    /* HERO */
+    .hero {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1208 50%, #0a0a0a 100%);
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid #c9a22740;
+    }
+    .hero::before {
+        content: '';
+        position: absolute;
+        width: 600px; height: 600px;
+        background: radial-gradient(circle, #c9a22720 0%, transparent 70%);
+        top: -100px; right: -100px;
+        border-radius: 50%;
+    }
+    .hero::after {
+        content: '';
+        position: absolute;
+        width: 400px; height: 400px;
+        background: radial-gradient(circle, #c9a22715 0%, transparent 70%);
+        bottom: -100px; left: -50px;
+        border-radius: 50%;
+    }
+    .hero-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #c9a227, #daa520);
+        color: #0a0a0a;
+        padding: 6px 20px;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+    .hero h1 {
+        font-size: 4rem;
+        font-weight: 300;
+        line-height: 1.2;
+        color: #f0e6d3;
+        letter-spacing: 2px;
+    }
+    .hero h1 span {
+        color: #c9a227;
+        font-weight: 700;
+    }
+    .hero p {
+        font-size: 1.1rem;
+        color: #a08060;
+        max-width: 500px;
+        line-height: 1.8;
+    }
+    .btn-gold {
+        background: linear-gradient(135deg, #c9a227, #daa520);
+        color: #0a0a0a;
+        border: none;
+        padding: 14px 35px;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-gold:hover {
+        background: linear-gradient(135deg, #daa520, #f0c040);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(201,162,39,0.4);
+        color: #0a0a0a;
+    }
+    .btn-outline-gold {
+        background: transparent;
+        color: #c9a227;
+        border: 1px solid #c9a227;
+        padding: 14px 35px;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-outline-gold:hover {
+        background: #c9a22720;
+        color: #daa520;
+    }
+
+    /* FEATURES */
+    .features {
+        background: #111;
+        padding: 40px 0;
+        border-top: 1px solid #c9a22720;
+        border-bottom: 1px solid #c9a22720;
+    }
+    .feature-item {
+        text-align: center;
+        padding: 20px;
+    }
+    .feature-item i {
+        font-size: 2rem;
+        color: #c9a227;
+        margin-bottom: 10px;
+    }
+    .feature-item h6 {
+        color: #f0e6d3;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .feature-item p {
+        color: #a08060;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    /* SECTION TITRE */
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .section-title .subtitle {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #c9a227;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+    .section-title h2 {
+        font-size: 2.5rem;
+        font-weight: 300;
+        color: #f0e6d3;
+        letter-spacing: 2px;
+    }
+    .section-title .divider {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(135deg, #c9a227, #daa520);
+        margin: 15px auto;
+    }
+
+    /* CARDS PRODUITS */
+    .products-section {
+        background: #0a0a0a;
+        padding: 80px 0;
+    }
+    .product-card {
+        background: #111;
+        border: 1px solid #c9a22720;
+        transition: all 0.3s;
+        overflow: hidden;
+        height: 100%;
+    }
+    .product-card:hover {
+        transform: translateY(-8px);
+        border-color: #c9a227;
+        box-shadow: 0 20px 40px rgba(201,162,39,0.15);
+    }
+    .product-card .img-wrapper {
+        overflow: hidden;
+        height: 280px;
+        background: #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .product-card .img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+    }
+    .product-card:hover .img-wrapper img {
+        transform: scale(1.05);
+    }
+    .product-card .card-body {
+        padding: 20px;
+        background: #111;
+    }
+    .product-card .category {
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: #c9a227;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+    .product-card .card-title {
+        color: #f0e6d3;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+    .product-card .card-text {
+        color: #a08060;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+    .product-card .card-footer {
+        background: #111;
+        border-top: 1px solid #c9a22720;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .product-card .price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #c9a227;
+    }
+    .btn-card {
+        background: linear-gradient(135deg, #c9a227, #daa520);
+        color: #0a0a0a;
+        border: none;
+        padding: 8px 20px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition: all 0.2s;
+        text-decoration: none;
+    }
+    .btn-card:hover {
+        background: linear-gradient(135deg, #daa520, #f0c040);
+        color: #0a0a0a;
+        transform: translateY(-1px);
+    }
+
+    /* BANNER */
+    .banner {
+        background: linear-gradient(135deg, #1a1208, #2a1f0a);
+        border-top: 1px solid #c9a22740;
+        border-bottom: 1px solid #c9a22740;
+        padding: 80px 0;
+        text-align: center;
+    }
+    .banner h2 {
+        font-size: 2.5rem;
+        font-weight: 300;
+        color: #f0e6d3;
+        margin-bottom: 15px;
+    }
+    .banner p {
+        color: #a08060;
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+
+    /* FOOTER */
+    .footer {
+        background: #050505;
+        border-top: 1px solid #c9a22720;
+        padding: 50px 0 20px;
+    }
+    .footer h5 {
+        color: #c9a227;
+        font-size: 13px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+    .footer p, .footer a {
+        color: #a08060;
+        font-size: 13px;
+        text-decoration: none;
+        line-height: 2;
+    }
+    .footer a:hover { color: #c9a227; }
+    .footer .copyright {
+        border-top: 1px solid #c9a22720;
+        margin-top: 30px;
+        padding-top: 20px;
+        text-align: center;
+        color: #a08060;
+        font-size: 12px;
+    }
+</style>
+
 <!-- HERO SECTION -->
-<section class="py-5 text-center bg-dark text-white">
-    <div class="container">
-        <h1 class="display-5 fw-bold">🛍️ Bienvenue dans notre Boutique</h1>
-        <p class="lead text-muted">Découvrez notre sélection de produits de qualité</p>
-        <a href="{{ path('product_add') }}" class="btn btn-warning btn-lg me-2">
-            <i class="bi bi-plus-circle"></i> Ajouter un produit
-        </a>
-        <a href="{{ path('product_index') }}" class="btn btn-outline-light btn-lg">
-            <i class="bi bi-grid"></i> Voir tout
-        </a>
+<section class="hero">
+    <div class="container position-relative" style="z-index:1">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-badge">✨ Collection Exclusive 2024</div>
+                <h1>L'Art de la <span>Bijouterie</span> Fine</h1>
+                <p class="my-4">Découvrez notre collection de bijoux artisanaux, créés avec passion et savoir-faire. Chaque pièce raconte une histoire unique.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#produits" class="btn-gold">
+                        <i class="bi bi-gem me-2"></i>Découvrir
+                    </a>
+                    <a href="#contact" class="btn-outline-gold">
+                        <i class="bi bi-telephone me-2"></i>Nous contacter
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center d-none d-lg-block">
+                <div style="font-size:15rem; opacity:0.15; line-height:1">💍</div>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- PRODUITS EN CARTES -->
-<section class="py-5">
+<!-- FEATURES -->
+<div class="features">
     <div class="container">
-        <h2 class="mb-4 text-center">Nos Produits</h2>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+        <div class="row">
+            <div class="col-6 col-md-3">
+                <div class="feature-item">
+                    <i class="bi bi-truck"></i>
+                    <h6>Livraison Gratuite</h6>
+                    <p>Dès 200€ d'achat</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="feature-item">
+                    <i class="bi bi-shield-check"></i>
+                    <h6>Authenticité Garantie</h6>
+                    <p>Certifié 100% original</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="feature-item">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <h6>Retour Facile</h6>
+                    <p>30 jours pour changer</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="feature-item">
+                    <i class="bi bi-headset"></i>
+                    <h6>Support 24/7</h6>
+                    <p>Toujours disponible</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PRODUITS -->
+<section class="products-section" id="produits">
+    <div class="container">
+        <div class="section-title">
+            <p class="subtitle">💎 Notre Sélection</p>
+            <h2>Collection Exclusive</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
             {% for produit in produits %}
             <div class="col">
-                <div class="card h-100 shadow-sm">
-                    <img src="{{ produit.image }}" 
-                         class="card-img-top" 
-                         alt="{{ produit.nom }}"
-                         onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ produit.nom }}</h5>
-                        <p class="card-text text-muted">
-                            {{ produit.description|slice(0, 80) }}...
-                        </p>
+                <div class="product-card">
+                    <div class="img-wrapper">
+                        <img src="{{ asset(produit.image) }}"
+                             alt="{{ produit.nom }}"
+                             onerror="this.src='https://via.placeholder.com/300x280/111111/c9a227?text=💍'">
                     </div>
-                    <div class="card-footer d-flex justify-content-between align-items-center">
-                        <span class="fs-5 fw-bold text-success">
-                            {{ produit.prix }} €
-                        </span>
-                        <div>
-                            <a href="{{ path('product_edit', {'id': produit.id}) }}" 
-                               class="btn btn-sm btn-warning">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <a href="{{ path('product_delete', {'id': produit.id}) }}"
-                               class="btn btn-sm btn-danger"
-                               onclick="return confirm('Supprimer ?')">
-                                <i class="bi bi-trash"></i>
-                            </a>
-                        </div>
+                    <div class="card-body">
+                        <p class="category">💎 Bijouterie</p>
+                        <h5 class="card-title">{{ produit.nom }}</h5>
+                        <p class="card-text">{{ produit.description|slice(0,70) }}...</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">{{ produit.prix }} TND</span>
+                        <a href="#" class="btn-card">
+                            <i class="bi bi-bag-plus me-1"></i>Acheter
+                        </a>
                     </div>
                 </div>
             </div>
             {% else %}
-            <div class="col-12 text-center text-muted">
-                <p>Aucun produit disponible</p>
+            <div class="col-12 text-center" style="color:#a08060">
+                <i class="bi bi-gem" style="font-size:3rem; color:#c9a227"></i>
+                <p class="mt-3">Aucun produit disponible</p>
             </div>
             {% endfor %}
         </div>
     </div>
 </section>
+
+<!-- BANNER -->
+<section class="banner">
+    <div class="container">
+        <h2>✨ Créez votre bijou sur mesure</h2>
+        <p>Contactez nos artisans pour une pièce unique, rien que pour vous</p>
+        <a href="#contact" class="btn-gold">
+            <i class="bi bi-envelope me-2"></i>Demander un devis
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5>🛍️ Notre Boutique</h5>
+                <p>Bijouterie artisanale depuis 1990.<br>
+                Des créations uniques pour des moments inoubliables.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>🔗 Liens Rapides</h5>
+                <div class="d-flex flex-column">
+                    <a href="{{ path('home') }}">Accueil</a>
+                    <a href="#produits">Nos Produits</a>
+                    <a href="{{ path('app_login') }}">Espace Admin</a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>📞 Contact</h5>
+                <p>
+                    <i class="bi bi-geo-alt me-2" style="color:#c9a227"></i>Tunis, Tunisie<br>
+                    <i class="bi bi-telephone me-2" style="color:#c9a227"></i>+216 XX XXX XXX<br>
+                    <i class="bi bi-envelope me-2" style="color:#c9a227"></i>contact@bijouterie.tn
+                </p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Bijouterie Lumière — Tous droits réservés 💎
+        </div>
+    </div>
+</footer>
 
 {% endblock %}

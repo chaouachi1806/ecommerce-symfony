@@ -15,7 +15,14 @@
         .navbar-brand { font-weight: bold; font-size: 1.5rem; }
         .card { transition: transform 0.2s; }
         .card:hover { transform: translateY(-5px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .card-img-top { height: 200px; object-fit: cover; }
+        .card { height: 100%; }
+.card-img-top { 
+    height: 250px; 
+    width: 100%;
+    object-fit: contain; 
+    padding: 10px;
+    background: #f8f9fa;
+}
         footer { background-color: #343a40; color: white; }
     </style>
 </head>

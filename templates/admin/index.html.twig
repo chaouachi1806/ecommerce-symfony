@@ -12,47 +12,48 @@
             <h1>⚙️ Espace Administration</h1>
             <p class="text-muted">Gestion des produits</p>
         </div>
-        <a href="{{ path('admin_add') }}" class="btn btn-success btn-lg">
-            <i class="bi bi-plus-circle"></i> Nouveau Produit
-        </a>
+        <a href="{{ path('admin_add') }}" class="btn btn-lg text-white" 
+   style="background: linear-gradient(135deg, #2d8a4e, #3cb371); border:none; box-shadow: 0 4px 15px rgba(44,138,78,0.4);">
+    <i class="bi bi-plus-circle"></i> Nouveau Produit
+</a>
     </div>
-
     <!-- Stats Cards -->
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <div class="card bg-primary text-white shadow">
-                <div class="card-body d-flex justify-content-between align-items-center">
-                    <div>
-                        <h6 class="card-title">Total Produits</h6>
-                        <h2>{{ produits|length }}</h2>
-                    </div>
-                    <i class="bi bi-box-seam" style="font-size:3rem"></i>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white shadow" style="background: linear-gradient(135deg, #b8860b, #daa520);">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">💎 Total Produits</h6>
+                    <h2>{{ produits|length }}</h2>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card bg-success text-white shadow">
-                <div class="card-body d-flex justify-content-between align-items-center">
-                    <div>
-                        <h6 class="card-title">Boutique</h6>
-                        <h2>En ligne</h2>
-                    </div>
-                    <i class="bi bi-shop" style="font-size:3rem"></i>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card bg-warning text-white shadow">
-                <div class="card-body d-flex justify-content-between align-items-center">
-                    <div>
-                        <h6 class="card-title">Admin</h6>
-                        <h2>Connecté</h2>
-                    </div>
-                    <i class="bi bi-person-check" style="font-size:3rem"></i>
-                </div>
+                <i class="bi bi-gem" style="font-size:3rem; opacity:0.8"></i>
             </div>
         </div>
     </div>
+    <div class="col-md-4">
+        <div class="card text-white shadow" style="background: linear-gradient(135deg, #8b6914, #c9a227);">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">✨ Boutique</h6>
+                    <h2>En ligne</h2>
+                </div>
+                <i class="bi bi-shop" style="font-size:3rem; opacity:0.8"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white shadow" style="background: linear-gradient(135deg, #704214, #a0522d);">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">👑 Admin</h6>
+                    <h2>Connecté</h2>
+                </div>
+                <i class="bi bi-person-check" style="font-size:3rem; opacity:0.8"></i>
+            </div>
+        </div>
+    </div>
+</div>
+   
 
     <!-- Tableau Produits -->
     <div class="card shadow">
